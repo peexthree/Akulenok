@@ -155,16 +155,16 @@ export default function Footer() {
             </p>
 
             <a
-              href="https://appseal.online/?report=mwezge9i-aa37aff13b"
+              href="https://appseal.online/verified/akulenok-tmz.ru"
               target="_blank"
               rel="noopener"
-              title="AppSeal Security Verified: Grade A+ (100/100)"
+              title="AppSeal Security Verified - live security grade"
               className="inline-flex items-center hover:opacity-90 transition-opacity shrink-0 mr-10 sm:mr-16"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://appseal.online/api/badge?id=mwezge9i-aa37aff13b"
-                alt="AppSeal Verified: Grade A+"
+                src="https://appseal.online/api/badge?host=akulenok-tmz.ru"
+                alt="AppSeal Verified: akulenok-tmz.ru"
                 width={228}
                 height={44}
                 className="h-11 w-auto object-contain rounded-lg shadow-sm"

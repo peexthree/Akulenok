@@ -1,36 +1,18 @@
 import React from "react";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
 import { COMPANY_DETAILS } from "../config/company";
 
 function Schedule() {
   return (
-    <Container className="py-24 relative z-10 scroll-mt-24" id="schedule">
+    <Container className="py-16 sm:py-20 relative z-10 scroll-mt-24" id="schedule">
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-sky-300/30 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl -z-10 pointer-events-none" />
 
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <span className="badge-pretitle mb-4">
-          Режим работы
-        </span>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-4"
-        >
-          Выберите своё время
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-xl text-slate-600 font-medium leading-relaxed tracking-wide"
-        >
-          Подберём комфортный формат для вас и малыша.
-        </motion.p>
-      </div>
+      <SectionTitle pretitle="Режим работы" title="Выберите своё время" spacing="mb-10">
+        Подберём комфортный формат для вас и малыша.
+      </SectionTitle>
 
       <div className="max-w-4xl mx-auto">
         <motion.div

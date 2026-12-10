@@ -58,7 +58,7 @@ export default function Hero() {
           poster="/video/poster.jpg"
         >
           <source src="/video/HB.webm" type="video/webm" />
-          <source src="/video/hero_small.mp4" type="video/mp4" />
+          <source src="/video/HB.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-[#0C1A2E]/65 via-[#0C1A2E]/30 to-[#0C1A2E]/90 z-10" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(14,165,233,0.22),transparent_55%),radial-gradient(circle_at_75%_65%,rgba(244,63,94,0.14),transparent_55%)] z-10" />

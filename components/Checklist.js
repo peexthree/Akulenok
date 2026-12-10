@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import { motion, AnimatePresence } from "framer-motion";
 
 const gymItems = [
@@ -95,22 +96,9 @@ export default function Checklist() {
       />
 
       <div className="flex flex-col items-center pt-4 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="badge-pretitle mb-4">
-            Памятка
-          </span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] mb-5 leading-[1.1] tracking-tight"
-          >
-            Что взять на занятие?
-          </motion.h2>
-          <p className="text-xl text-slate-600 font-medium leading-relaxed text-balance">
-            Всё необходимое для плавания можно приобрести в нашем аквацентре. С собой понадобится:
-          </p>
-        </div>
+        <SectionTitle pretitle="Памятка" title="Что взять на занятие?" spacing="mb-10">
+          Всё необходимое для плавания можно приобрести в нашем аквацентре. С собой понадобится:
+        </SectionTitle>
 
         <div className="w-full max-w-2xl mx-auto flex flex-col items-center bg-white/85 backdrop-blur-xl p-6 sm:p-10 rounded-3xl shadow-soft border border-white/90 z-10">
           <div className="flex flex-wrap justify-center gap-3 mb-6" role="group" aria-label="Выбор раздела памятки">

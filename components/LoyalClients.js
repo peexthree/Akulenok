@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import { COMPANY_DETAILS } from "../config/company";
@@ -11,34 +12,9 @@ export default function LoyalClients() {
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl pointer-events-none" />
 
       <Container className="relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="badge-pretitle mb-4"
-          >
-            Программа лояльности
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-4"
-          >
-            Для тех, кто с нами
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.14 }}
-            className="text-xl text-slate-600 font-medium leading-relaxed tracking-wide"
-          >
-            Ценим ваше доверие и сохраняем выгодные условия для постоянных семей.
-          </motion.p>
-        </div>
+        <SectionTitle pretitle="Программа лояльности" title="Для тех, кто с нами" spacing="mb-10">
+          Ценим ваше доверие и сохраняем выгодные условия для постоянных семей.
+        </SectionTitle>
 
         <div className="flex flex-col lg:flex-row items-stretch justify-center gap-8 mt-10">
           {/* Левая карточка: Условия */}

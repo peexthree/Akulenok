@@ -2,6 +2,7 @@ import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 
 const services = [
   {
@@ -61,26 +62,14 @@ export default function Methodology() {
         <div className="flex flex-col lg:flex-row gap-14 lg:gap-20 relative items-start">
           {/* Левая липкая колонка */}
           <div className="w-full lg:w-1/3 flex flex-col items-start lg:sticky lg:top-32 self-start z-10">
-            <span className="badge-pretitle mb-4">
-              Направления
-            </span>
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-6 text-balance"
-            >
-              Комплексный подход в воде и зале
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-xl text-slate-600 leading-relaxed font-medium"
+            <SectionTitle
+              align="left"
+              spacing="mb-0"
+              pretitle="Направления"
+              title="Комплексный подход в воде и зале"
             >
               Используем современные методики для гармоничного развития ребёнка и восстановления мам.
-            </motion.p>
+            </SectionTitle>
           </div>
 
           {/* Правая колонка: складывающиеся sticky-карточки */}

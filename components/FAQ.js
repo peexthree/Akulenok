@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import Image from "next/image";
 
 const faqs = [
@@ -38,7 +39,7 @@ export default function Faq() {
   };
 
   return (
-    <Container className="py-24 max-w-4xl mx-auto relative scroll-mt-24" id="faq">
+    <Container className="py-16 sm:py-20 max-w-4xl mx-auto relative scroll-mt-24" id="faq">
       <div
         aria-hidden="true"
         className="absolute top-6 right-0 w-32 h-32 opacity-15 hidden md:block pointer-events-none select-none z-0"
@@ -52,17 +53,9 @@ export default function Faq() {
         />
       </div>
 
-      <div className="text-center mb-16 relative z-10">
-        <span className="badge-pretitle mb-4">
-          Частые вопросы
-        </span>
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-4 text-balance">
-          Вопросы, которые волнуют мам
-        </h2>
-        <p className="text-xl text-slate-600 max-w-2xl mx-auto font-medium leading-relaxed">
-          Мы знаем, о чём вы переживаете, и готовы развеять ваши сомнения.
-        </p>
-      </div>
+      <SectionTitle pretitle="Частые вопросы" title="Вопросы, которые волнуют мам" spacing="mb-10">
+        Мы знаем, о чём вы переживаете, и готовы развеять ваши сомнения.
+      </SectionTitle>
 
       <div className="flex flex-col gap-5 relative z-10">
         {faqs.map((faq, idx) => {

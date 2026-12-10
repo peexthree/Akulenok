@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
 import {
   ClockIcon,
@@ -88,36 +89,21 @@ export default function Fitness() {
 
       <Container className="relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="badge-pretitle-rose mb-4"
-          >
-            Фитнес-студия
-          </motion.span>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-4 text-balance"
-          >
-            Мама занимается -{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-rose-500">
-              ребёнок развивается!
-            </span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="text-xl text-slate-600 font-semibold leading-relaxed mb-8"
+          <SectionTitle
+            pretitle="Фитнес-студия"
+            pretitleVariant="rose"
+            spacing="mb-4"
+            title={
+              <>
+                Мама занимается -{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-rose-500">
+                  ребёнок развивается!
+                </span>
+              </>
+            }
           >
             Параллельные занятия в соседних залах
-          </motion.p>
+          </SectionTitle>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}

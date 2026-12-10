@@ -52,9 +52,22 @@ function MyApp({ Component, pageProps }) {
   const router = useRouter();
 
   useEffect(() => {
+    // Заставка - только первый показ за сессию; при reduced-motion пропускаем совсем
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("akulenok_splash") === "1";
+    } catch {}
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || reduced) {
+      setIsLoading(false);
+      return undefined;
+    }
+    try {
+      sessionStorage.setItem("akulenok_splash", "1");
+    } catch {}
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1250);
+    }, 900);
 
     return () => clearTimeout(timer);
   }, []);

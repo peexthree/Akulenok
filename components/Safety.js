@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
 
 const safetyFacts = [
@@ -57,12 +58,9 @@ export default function Safety() {
           </svg>
         </motion.div>
 
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] mb-4 text-center leading-[1.1] tracking-tight">
-          Чистота, которой доверяют
-        </h2>
-        <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed mb-12 text-center max-w-2xl">
+        <SectionTitle title="Чистота, которой доверяют">
           Бескомпромиссный подход к качеству воды и здоровью вашего ребёнка.
-        </p>
+        </SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 w-full">
           {safetyFacts.map((fact) => (

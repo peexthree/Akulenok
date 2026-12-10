@@ -6,7 +6,8 @@ const SectionTitle = (props) => {
   const isLeft = props.align === "left";
 
   const wrapperClasses = clsx(
-    "flex w-full flex-col mb-12 relative z-10",
+    "flex w-full flex-col relative z-10",
+    props.spacing || "mb-12",
     { "items-center text-center mx-auto": !isLeft },
     { "items-start text-left": isLeft },
     props.className
@@ -26,7 +27,7 @@ const SectionTitle = (props) => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15, duration: 0.4 }}
-          className="badge-pretitle mb-4"
+          className={props.pretitleVariant === "rose" ? "badge-pretitle-rose mb-4" : "badge-pretitle mb-4"}
         >
           {props.pretitle}
         </motion.div>

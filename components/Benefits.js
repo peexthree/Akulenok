@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
 
 const items = [
@@ -45,21 +46,12 @@ const itemVariants = {
 export default function Benefits() {
   return (
     <Container className="relative">
-      <div className="text-center mb-16 relative z-10">
-        <span className="badge-pretitle mb-4">
-          Преимущества
-        </span>
-        <motion.h2
-          initial={{ opacity: 0, y: -16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] text-balance"
-        >
-          Почему «Акулёнок» - это верный выбор?
-        </motion.h2>
-        <div className="w-24 h-1.5 bg-gradient-to-r from-sky-500 to-rose-500 mx-auto mt-6 rounded-full" />
-      </div>
+      <SectionTitle
+        pretitle="Преимущества"
+        title="Почему «Акулёнок» - это верный выбор?"
+        spacing="mb-0"
+      />
+      <div className="w-24 h-1.5 bg-gradient-to-r from-sky-500 to-rose-500 mx-auto mt-6 mb-16 rounded-full relative z-10" />
 
       <motion.div
         variants={containerVariants}

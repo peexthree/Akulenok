@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import Image from "next/image";
 
 const steps = [
@@ -46,26 +47,14 @@ export default function JourneyTimeline() {
         <div className="flex flex-col lg:flex-row gap-14 lg:gap-20 relative">
           {/* Липкий заголовок */}
           <div className="w-full lg:w-1/3 flex flex-col items-start lg:sticky lg:top-32 lg:self-start">
-            <span className="badge-pretitle mb-4">
-              Первый визит
-            </span>
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-6 text-balance"
-            >
-              Как проходит первое занятие
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-xl text-slate-600 mb-6 leading-relaxed font-medium"
+            <SectionTitle
+              align="left"
+              spacing="mb-0"
+              pretitle="Первый визит"
+              title="Как проходит первое занятие"
             >
               Мягкая адаптация шаг за шагом. Вы поймёте, что плавать с грудничком - это полезно, приятно и весело.
-            </motion.p>
+            </SectionTitle>
           </div>
 
           {/* Таймлайн */}

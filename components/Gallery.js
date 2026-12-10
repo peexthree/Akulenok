@@ -8,6 +8,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 
 const photos = [
   {
@@ -179,20 +180,9 @@ export default function Gallery() {
       <div className="absolute bottom-24 right-1/4 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl -z-10 pointer-events-none" />
 
       <div className="text-center mb-10 relative z-10">
-        <span className="badge-pretitle mb-4">
-          Фотогалерея
-        </span>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-4"
-        >
-          Атмосфера заботы
-        </motion.h2>
-        <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto mb-8">
+        <SectionTitle pretitle="Фотогалерея" title="Атмосфера заботы" spacing="mb-8">
           Нажмите на любое фото, чтобы рассмотреть детали бассейна, сухого зала и зоны ожидания.
-        </p>
+        </SectionTitle>
 
         {/* Фильтр по категориям */}
         <div

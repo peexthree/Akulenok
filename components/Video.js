@@ -87,7 +87,7 @@ export default function Video() {
             controls
             poster="/video/poster.jpg"
           >
-            {shouldLoadVideo && <source src="/video/hero_small.mp4" type="video/mp4" />}
+            {shouldLoadVideo && <source src="/video/lessons.mp4" type="video/mp4" />}
             Ваш браузер не поддерживает видео.
           </video>
         </div>

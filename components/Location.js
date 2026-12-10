@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "./Container";
+import SectionTitle from "./SectionTitle";
 import clsx from "clsx";
 import { FaMapMarkerAlt, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
@@ -10,26 +11,13 @@ export default function Location() {
     "inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-4 font-bold transition-all duration-300 w-full text-white shadow-md hover:shadow-lg hover:-translate-y-1";
 
   return (
-    <Container id="contacts" className="py-24 relative z-10 scroll-mt-24">
+    <Container id="contacts" className="py-16 sm:py-20 relative z-10 scroll-mt-24">
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-sky-300/25 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl -z-10 pointer-events-none" />
 
-      <div className="text-center mb-16 relative">
-        <span className="badge-pretitle mb-4">
-          Контакты
-        </span>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] tracking-tight leading-[1.1] mb-4"
-        >
-          Ждём вас в гости
-        </motion.h2>
-        <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-          Удобное расположение, парковка и уютная атмосфера.
-        </p>
-      </div>
+      <SectionTitle pretitle="Контакты" title="Ждём вас в гости" spacing="mb-10">
+        Удобное расположение, парковка и уютная атмосфера.
+      </SectionTitle>
 
       <motion.div
         initial={{ opacity: 0, y: 28 }}

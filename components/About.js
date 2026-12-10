@@ -49,7 +49,7 @@ const About = () => {
 
           <motion.div
             variants={itemVariants}
-            className="inline-block px-4 py-1.5 rounded-full bg-sky-100/80 border border-sky-200/60 text-sky-700 font-bold text-xs tracking-widest uppercase mb-4"
+            className="badge-pretitle mb-4"
           >
             О центре
           </motion.div>

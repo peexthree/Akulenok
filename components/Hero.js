@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import Container from "./Container";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { COMPANY_DETAILS } from "../config/company";
 
 const heroHighlights = [
@@ -19,9 +19,10 @@ export default function Hero() {
 
   const buttonRef = useRef(null);
   const rafRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
   const handleMouseMove = (e) => {
-    if (!buttonRef.current || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (reduceMotion || !buttonRef.current || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       return;
     }
     const clientX = e.clientX;
@@ -64,13 +65,13 @@ export default function Hero() {
       </div>
 
       <Container className="relative z-30 flex flex-col items-center text-center px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <motion.div style={{ y: textY }} className="flex flex-col items-center">
+        <motion.div style={{ y: reduceMotion ? 0 : textY }} className="flex flex-col items-center">
           <a
             href="#discounts"
-            className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-white/15 backdrop-blur-xl border border-white/30 mb-8 shadow-2xl hover:bg-white/25 transition-colors"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2 rounded-full bg-white/15 backdrop-blur-xl border border-white/30 mb-6 sm:mb-8 shadow-2xl hover:bg-white/25 transition-colors max-w-full"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-400 animate-pulse shadow-[0_0_10px_rgba(244,63,94,0.8)]" aria-hidden="true" />
-            <span className="text-xs sm:text-sm font-bold text-white tracking-[0.18em] uppercase">
+            <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-rose-400 animate-pulse shadow-[0_0_10px_rgba(244,63,94,0.8)]" aria-hidden="true" />
+            <span className="text-[11px] sm:text-sm font-bold text-white tracking-[0.12em] sm:tracking-[0.18em] uppercase whitespace-nowrap">
               Выгодные абонементы и скидки
             </span>
           </a>
@@ -82,13 +83,13 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="text-lg sm:text-2xl text-sky-50/95 mb-10 max-w-3xl mx-auto leading-relaxed tracking-wide text-balance font-semibold drop-shadow-md">
+          <p className="text-base sm:text-2xl text-sky-50/95 mb-8 sm:mb-10 max-w-3xl mx-auto leading-relaxed tracking-wide text-balance font-semibold drop-shadow-md">
             Грудничковое и раннее плавание от 3 месяцев, женский и детский фитнес в г. Туймазы · здоровье для всей семьи
           </p>
         </motion.div>
 
         <motion.div
-          style={{ y: buttonsY }}
+          style={{ y: reduceMotion ? 0 : buttonsY }}
           className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-center w-full sm:w-auto justify-center"
         >
           {/* Горячая CTA - Розовый импульс */}
@@ -123,7 +124,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Стеклянные мини-плашки */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
+        <div className="mt-8 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
           {heroHighlights.map((item) => (
             <div
               key={item.label}

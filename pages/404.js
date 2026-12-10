@@ -28,7 +28,7 @@ export default function Custom404() {
           </p>
           <Link
             href="/"
-            className="inline-flex items-center justify-center bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold py-3 px-6 rounded-2xl shadow-md transition-all active:scale-95"
+            className="btn-secondary-sm"
           >
             Вернуться на главную
           </Link>

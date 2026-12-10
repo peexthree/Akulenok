@@ -41,11 +41,11 @@ export default function CookieBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
-          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-[9999] bg-white/85 backdrop-blur-xl border border-white/90 p-5 rounded-3xl shadow-soft"
+          className="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-[9999] bg-white/85 backdrop-blur-xl border border-white/90 p-5 rounded-3xl shadow-soft"
         >
           <div className="flex items-start gap-3">
             <div className="flex-1">
-              <h3 className="text-base font-extrabold text-[#0C1A2E] mb-1.5">Мы используем файлы cookie 🍪</h3>
+              <h3 className="text-base font-extrabold text-[#0C1A2E] mb-1.5">Мы используем файлы cookie</h3>
               <p className="text-sm text-slate-600 mb-3 leading-snug font-medium">
                 Нажимая «Хорошо», вы соглашаетесь на работу аналитики согласно{" "}
                 <Link href="/privacy" className="text-sky-600 hover:text-sky-700 underline underline-offset-2 transition-colors">
@@ -57,7 +57,7 @@ export default function CookieBanner() {
                 <button
                   type="button"
                   onClick={acceptCookies}
-                  className="w-full bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold py-2.5 px-4 rounded-xl transition-all shadow-md shadow-sky-500/20 active:scale-95"
+                  className="btn-secondary-sm w-full min-h-[44px]"
                 >
                   Хорошо
                 </button>

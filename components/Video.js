@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import Container from "./Container";
 import SectionTitle from "./SectionTitle";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Video() {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   // Не грузим 12 МБ видео при первом открытии страницы, подгружаем при приближении к секции
   useEffect(() => {
@@ -27,15 +28,31 @@ export default function Video() {
     return () => observer.disconnect();
   }, []);
 
+  // Один наблюдатель: грузим при приближении, играем только пока секция в кадре
   useEffect(() => {
-    if (shouldLoadVideo && videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
-  }, [shouldLoadVideo]);
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!videoRef.current) return;
+        if (entry.isIntersecting) {
+          if (!reduceMotion) videoRef.current.play().catch(() => {});
+        } else {
+          videoRef.current.pause();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadVideo, reduceMotion]);
 
   return (
     <Container className="py-24 relative z-10">
       <SectionTitle
+        compact
         pretitle="Видеообзор центра"
         title="Познакомьтесь с нами ближе"
       >

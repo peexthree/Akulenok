@@ -213,7 +213,7 @@ export default function Navbar() {
             className={`
               hidden sm:inline-flex items-center justify-center rounded-full font-extrabold tracking-wide leading-snug transition-all duration-500 active:scale-95
               ${isScrolled
-                ? "bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white px-5 py-2.5 text-xs sm:text-sm shadow-lg shadow-rose-500/25"
+                ? "btn-primary-sm whitespace-nowrap"
                 : "bg-white/95 backdrop-blur-md text-rose-600 px-6 py-3 text-sm sm:text-base shadow-lg shadow-white/40 hover:bg-white hover:shadow-xl hover:shadow-rose-500/25"
               }
             `}
@@ -272,7 +272,7 @@ export default function Navbar() {
                     type="button"
                     aria-label="Закрыть меню"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
                   >
                     <XMarkIcon className="h-6 w-6" aria-hidden="true" />
                   </button>
@@ -293,10 +293,39 @@ export default function Navbar() {
                   <a
                     href={`tel:${COMPANY_DETAILS.phoneRaw}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full mt-4 block text-center rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 px-4 py-4 text-lg font-extrabold tracking-wide leading-snug text-white shadow-lg shadow-rose-500/25 active:scale-95 transition-transform"
+                    className="btn-primary w-full mt-4"
                   >
                     Позвонить
                   </a>
+
+                  <div className="pt-6 mt-2 border-t border-slate-100">
+                    <p className="px-4 text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500 mb-3">
+                      Мы на связи
+                    </p>
+                    <div className="grid grid-cols-2 gap-3 px-1">
+                      <a
+                        href={COMPANY_DETAILS.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 py-3 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 text-sm font-bold text-[#128C7E] active:bg-[#25D366] active:text-white transition-colors"
+                      >
+                        WhatsApp
+                      </a>
+                      <a
+                        href={COMPANY_DETAILS.telegram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 py-3 rounded-2xl bg-sky-500/10 border border-sky-200 text-sm font-bold text-sky-700 active:bg-sky-500 active:text-white transition-colors"
+                      >
+                        Telegram
+                      </a>
+                    </div>
+                    <p className="px-4 mt-4 text-sm font-semibold text-slate-500">
+                      г. Туймазы, ул. Столярова, 1
+                    </p>
+                  </div>
                 </div>
               </Dialog.Panel>
             </motion.div>

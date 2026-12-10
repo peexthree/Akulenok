@@ -57,21 +57,7 @@ const actionLinks = [
 export default function PopupWidget() {
   const [open, setOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
-  const [isBannerClosed, setIsBannerClosed] = useState(true);
   const widgetRef = useRef(null);
-
-  useEffect(() => {
-    const consent = localStorage.getItem("cookieConsent");
-    setIsBannerClosed(Boolean(consent));
-
-    const handleBannerClosed = () => setIsBannerClosed(true);
-    window.addEventListener("cookieConsentGiven", handleBannerClosed);
-    window.addEventListener("cookieBannerClosed", handleBannerClosed);
-    return () => {
-      window.removeEventListener("cookieConsentGiven", handleBannerClosed);
-      window.removeEventListener("cookieBannerClosed", handleBannerClosed);
-    };
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -79,6 +65,13 @@ export default function PopupWidget() {
     }, 15000);
     return () => clearTimeout(timer);
   }, [open]);
+
+  // Подсказка не висит вечно поверх контента - сама скрывается через 6 секунд
+  useEffect(() => {
+    if (!showHint) return undefined;
+    const timer = setTimeout(() => setShowHint(false), 6000);
+    return () => clearTimeout(timer);
+  }, [showHint]);
 
   const closePopup = useCallback(() => setOpen(false), []);
   useClickOutside(widgetRef, closePopup);
@@ -92,10 +85,7 @@ export default function PopupWidget() {
     <div
       ref={widgetRef}
       data-ym-section="popup-widget"
-      className={clsx(
-        "fixed right-6 z-[100] transition-all duration-300",
-        isBannerClosed ? "bottom-6" : "bottom-72 sm:bottom-60"
-      )}
+      className="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-[100]"
     >
       {/* Облачко-подсказка */}
       <AnimatePresence>
@@ -104,9 +94,17 @@ export default function PopupWidget() {
             initial={{ opacity: 0, scale: 0.85, x: 16 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.85 }}
-            className="absolute bottom-16 right-0 mb-3 w-52 bg-white p-3.5 rounded-2xl shadow-xl border border-sky-100 text-sm font-bold text-slate-700 pointer-events-none"
+            className="absolute bottom-16 right-0 mb-3 w-44 sm:w-52 bg-white py-3.5 pl-3.5 pr-9 rounded-2xl shadow-xl border border-sky-100 text-xs sm:text-sm font-bold text-slate-700"
           >
-            Привет! 👋 <br />Связаться с нами:
+            Привет! <br />Связаться с нами:
+            <button
+              type="button"
+              onClick={() => setShowHint(false)}
+              aria-label="Скрыть подсказку"
+              className="absolute top-1 right-1 h-8 w-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              <XMarkIcon className="h-4 w-4" aria-hidden="true" />
+            </button>
             <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-r border-b border-sky-100 rotate-45" />
           </motion.div>
         )}
@@ -156,7 +154,7 @@ export default function PopupWidget() {
             initial={{ opacity: 0, y: 16, scale: 0.95, transformOrigin: "bottom right" }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            className="absolute bottom-20 right-0 w-80 bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-6 shadow-2xl border border-sky-100 flex flex-col gap-4"
+            className="absolute bottom-20 right-0 w-[calc(100vw-2rem)] max-w-80 bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-6 shadow-2xl border border-sky-100 flex flex-col gap-4"
           >
             <div className="flex items-center gap-4 mb-1">
               <div className="relative w-14 h-14 shrink-0 bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">

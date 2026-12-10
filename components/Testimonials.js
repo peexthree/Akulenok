@@ -69,7 +69,7 @@ export default function Testimonials() {
                 {COMPANY_DETAILS.rating}
               </span>
               <div className="flex flex-col">
-                <div className="flex text-amber-400" aria-label={`Рейтинг ${COMPANY_DETAILS.rating} из 5`}>
+                <div className="flex text-amber-400" role="img" aria-label={`Рейтинг ${COMPANY_DETAILS.rating} из 5`}>
                   {[...Array(5)].map((_, i) => (
                     <StarIcon key={i} className="w-4 h-4" aria-hidden="true" />
                   ))}
@@ -102,7 +102,7 @@ export default function Testimonials() {
               href={COMPANY_DETAILS.yandexReviews}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-600 hover:to-cyan-600 text-white font-bold py-3 px-6 rounded-2xl shadow-md shadow-sky-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all text-sm sm:text-base"
+              className="btn-secondary-sm text-sm sm:text-base"
             >
               Оставить отзыв
               <ArrowTopRightOnSquareIcon className="w-4 h-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function Testimonials() {
                   <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-xl border border-sky-100">
                     {item.tag}
                   </span>
-                  <div className="flex text-amber-400 shrink-0" aria-label="Оценка 5 из 5">
+                  <div className="flex text-amber-400 shrink-0" role="img" aria-label="Оценка 5 из 5">
                     {[...Array(5)].map((_, i) => (
                       <StarIcon key={i} className="w-3.5 h-3.5" aria-hidden="true" />
                     ))}

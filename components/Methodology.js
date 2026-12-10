@@ -93,16 +93,16 @@ export default function Methodology() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: "easeOut" }}
                 style={{ top: `calc(92px + ${idx * 18}px)` }}
-                className={`lg:sticky flex flex-col p-8 sm:p-11 rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br ${service.color} backdrop-blur-xl shadow-soft border border-white/90 hover:shadow-xl transition-all duration-300 overflow-hidden group`}
+                className={`lg:sticky flex flex-col p-6 sm:p-11 rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br ${service.color} backdrop-blur-xl shadow-soft border border-white/90 hover:shadow-xl transition-all duration-300 overflow-hidden group`}
               >
-                <div className="absolute top-0 right-0 p-4 opacity-85 group-hover:opacity-100 transition-transform duration-700 pointer-events-none z-0 group-hover:scale-105">
+                <div className="absolute top-0 right-0 p-3 sm:p-4 opacity-85 group-hover:opacity-100 transition-transform duration-700 pointer-events-none z-0 group-hover:scale-105">
                   <Image
                     src={service.icon3d}
-                    alt={service.title}
+                    alt=""
                     width={240}
                     height={240}
-                    className="w-36 h-36 sm:w-52 sm:h-52 xl:w-56 xl:h-56 object-contain drop-shadow-xl"
-                    priority={idx === 0}
+                    sizes="(max-width: 640px) 112px, (max-width: 1280px) 208px, 224px"
+                    className="w-28 h-28 sm:w-52 sm:h-52 xl:w-56 xl:h-56 object-contain drop-shadow-xl"
                   />
                 </div>
 
@@ -115,7 +115,7 @@ export default function Methodology() {
                   </span>
                 </div>
 
-                <h3 className="text-3xl sm:text-4xl font-extrabold text-[#0C1A2E] mb-4 tracking-tight relative z-10 text-balance pr-16 sm:pr-44">
+                <h3 className="text-2xl sm:text-4xl font-extrabold text-[#0C1A2E] mb-4 tracking-tight relative z-10 text-balance pr-24 sm:pr-44">
                   {service.title}
                 </h3>
                 <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-semibold relative z-10 max-w-xl text-balance">

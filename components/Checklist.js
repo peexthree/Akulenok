@@ -178,7 +178,7 @@ export default function Checklist() {
                     type="button"
                     aria-pressed={poolAge === "under3"}
                     onClick={() => setPoolAge("under3")}
-                    className={`px-5 py-2 rounded-xl font-bold text-sm transition-all duration-200 ${
+                    className={`inline-flex items-center min-h-[44px] px-5 py-2 rounded-xl font-bold text-sm transition-all duration-200 ${
                       poolAge === "under3"
                         ? "bg-sky-100 text-sky-700 border-2 border-sky-300"
                         : "bg-white border-2 border-slate-200 text-slate-600 hover:border-sky-200"
@@ -190,7 +190,7 @@ export default function Checklist() {
                     type="button"
                     aria-pressed={poolAge === "3to7"}
                     onClick={() => setPoolAge("3to7")}
-                    className={`px-5 py-2 rounded-xl font-bold text-sm transition-all duration-200 ${
+                    className={`inline-flex items-center min-h-[44px] px-5 py-2 rounded-xl font-bold text-sm transition-all duration-200 ${
                       poolAge === "3to7"
                         ? "bg-sky-100 text-sky-700 border-2 border-sky-300"
                         : "bg-white border-2 border-slate-200 text-slate-600 hover:border-sky-200"

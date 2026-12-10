@@ -24,14 +24,14 @@ export default function TrustBar() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div className="relative -mt-10 sm:-mt-12 z-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="relative w-full -mt-10 sm:-mt-12 z-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25, duration: 0.6 }}
         className="glass-card py-5 px-4 sm:px-6 flex items-center gap-3"
       >
-        <div className="overflow-hidden w-full relative marquee-mask group">
+        <div className="overflow-hidden flex-1 min-w-0 relative marquee-mask group">
           <div
             className={`flex w-max marquee gap-8 pr-8 group-hover:[animation-play-state:paused] ${
               paused ? "[animation-play-state:paused]" : ""

@@ -215,7 +215,7 @@ export default function Gallery() {
                   setActiveCategory(cat);
                   setSelectedIdx(null);
                 }}
-                className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
+                className={`inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
                   active
                     ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20"
                     : "bg-white/80 backdrop-blur-md text-slate-600 border border-white/90 hover:border-sky-300 hover:text-sky-700"
@@ -248,11 +248,11 @@ export default function Gallery() {
               src={photo.src}
               alt={photo.alt}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              sizes="(max-width: 768px) 50vw, 25vw"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes="(max-width: 768px) 50vw, (max-width: 1280px) 50vw, 33vw"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-ocean/75 via-ocean/10 to-transparent opacity-0 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ocean/75 via-ocean/10 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity duration-300 z-10" />
 
             <div className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-ocean flex items-center justify-center shadow-md opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-all duration-300 sm:scale-90 sm:group-hover:scale-100">
               <MagnifyingGlassPlusIcon className="w-5 h-5" aria-hidden="true" />
@@ -330,7 +330,7 @@ export default function Gallery() {
                   alt={currentPhoto.alt}
                   fill
                   sizes="95vw"
-                  className="object-contain"
+                  className="absolute inset-0 h-full w-full object-contain"
                 />
               </div>
 
@@ -368,7 +368,7 @@ export default function Gallery() {
                       alt=""
                       fill
                       sizes="64px"
-                      className="object-cover"
+                      className="absolute inset-0 h-full w-full object-cover"
                     />
                   </button>
                 ))}

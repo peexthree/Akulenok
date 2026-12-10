@@ -26,20 +26,25 @@ const SectionTitle = (props) => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.15, duration: 0.4 }}
-          className="inline-block px-4 py-1.5 rounded-full bg-sky-100/80 border border-sky-200/60 text-sky-700 font-bold text-xs tracking-widest uppercase mb-4 shadow-sm"
+          className="badge-pretitle mb-4"
         >
           {props.pretitle}
         </motion.div>
       )}
 
       {props.title && (
-        <h2 className="max-w-3xl mt-2 text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-[#0C1A2E] text-balance">
+        <h2
+          className={clsx(
+            "max-w-3xl mt-2 font-extrabold leading-[1.1] tracking-tight text-[#0C1A2E] text-balance",
+            props.compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"
+          )}
+        >
           {props.title}
         </h2>
       )}
 
       {props.children && (
-        <div className="max-w-2xl py-4 text-xl font-medium leading-relaxed text-slate-600 text-balance">
+        <div className="max-w-2xl py-4 text-lg sm:text-xl font-medium leading-relaxed text-slate-600 text-balance">
           {props.children}
         </div>
       )}

@@ -92,7 +92,7 @@ export default function Fitness() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-block px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200/70 text-rose-700 font-bold text-xs tracking-widest uppercase mb-4 shadow-sm"
+            className="badge-pretitle-rose mb-4"
           >
             Фитнес-студия
           </motion.span>
@@ -163,7 +163,7 @@ export default function Fitness() {
                 type="button"
                 aria-pressed={filter === tab.id}
                 onClick={() => setFilter(tab.id)}
-                className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
+                className={`inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
                   filter === tab.id
                     ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20"
                     : "bg-white/80 backdrop-blur-md text-slate-600 border border-white/90 hover:border-sky-300 hover:text-sky-700"

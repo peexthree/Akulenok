@@ -117,9 +117,17 @@
     @apply inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-sky-500 to-cyan-500 shadow-md shadow-sky-500/25 transition-all duration-300 hover:shadow-lg hover:shadow-sky-500/35 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
   }
 
+  .btn-secondary-sm {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-base font-bold text-white bg-gradient-to-r from-sky-500 to-cyan-500 shadow-md shadow-sky-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-sky-500/35 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+
   /* Преглотитл-плашка над H2 */
   .badge-pretitle {
-    @apply inline-block rounded-full bg-sky-100/80 backdrop-blur px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-sky-700;
+    @apply inline-block rounded-full bg-sky-100/80 border border-sky-200/60 backdrop-blur px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-sky-700 shadow-sm;
+  }
+
+  .badge-pretitle-rose {
+    @apply inline-block rounded-full bg-rose-50 border border-rose-200/70 backdrop-blur px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-rose-700 shadow-sm;
   }
 }
 
@@ -138,15 +146,13 @@
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
-/* На мобильных бегущая строка быстрее вдвое */
-@media (max-width: 640px) {
-  .marquee {
-    animation-duration: calc(var(--marquee-duration, 40s) / 2);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee {
+    animation: none;
+  }
+
+  .animate-pulse,
+  .animate-ping {
     animation: none;
   }
 }

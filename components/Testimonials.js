@@ -120,12 +120,23 @@ export default function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="glass-card flex flex-col p-6 sm:p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group"
+                className={`glass-card flex flex-col p-6 sm:p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group ${
+                  index === 0 ? "sm:col-span-2 p-7 sm:p-9" : ""
+                }`}
               >
+                {index === 0 && (
+                  <span aria-hidden="true" className="font-display text-6xl leading-[0.5] text-rose-300 mb-4 select-none">
+                    “
+                  </span>
+                )}
                 <div className="flex items-center gap-3.5 mb-4">
                   <div
                     aria-hidden="true"
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.avatarColor} text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 shadow-md`}
+                    className={`rounded-2xl font-display font-extrabold flex items-center justify-center shrink-0 ${
+                      index === 0
+                        ? "w-14 h-14 text-xl bg-rose-50 text-rose-600 border border-rose-200/70"
+                        : "w-12 h-12 text-base bg-sky-50 text-sky-700 border border-sky-100"
+                    }`}
                   >
                     {item.initials}
                   </div>
@@ -148,7 +159,13 @@ export default function Testimonials() {
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium flex-grow">
+                <p
+                  className={`flex-grow ${
+                    index === 0
+                      ? "text-lg sm:text-xl text-slate-700 leading-relaxed font-semibold"
+                      : "text-sm sm:text-base text-slate-600 leading-relaxed font-medium"
+                  }`}
+                >
                   «{item.text}»
                 </p>
               </motion.article>

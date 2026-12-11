@@ -72,45 +72,49 @@ export default function Methodology() {
             </SectionTitle>
           </div>
 
-          {/* Правая колонка: складывающиеся sticky-карточки */}
-          <div className="w-full lg:w-2/3 flex flex-col gap-6 relative z-0 pb-10">
+          {/* Правая колонка: редакционные строки услуг */}
+          <div className="w-full lg:w-2/3 relative z-0">
             {services.map((service, idx) => (
-              <motion.div
+              <motion.article
                 key={service.title}
-                initial={{ opacity: 0, y: 40, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: "easeOut" }}
-                style={{ top: `calc(92px + ${idx * 18}px)` }}
-                className={`lg:sticky flex flex-col p-6 sm:p-11 rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br ${service.color} backdrop-blur-xl shadow-soft border border-white/90 hover:shadow-xl transition-all duration-300 overflow-hidden group`}
+                transition={{ duration: 0.5, delay: idx * 0.05, ease: "easeOut" }}
+                className={`group flex items-center gap-5 sm:gap-8 py-8 sm:py-10 px-4 sm:px-6 -mx-4 sm:-mx-6 rounded-3xl transition-colors duration-300 hover:bg-white/70 ${
+                  idx === 0 ? "" : "border-t border-sky-900/10"
+                }`}
               >
-                <div className="absolute top-0 right-0 p-3 sm:p-4 opacity-85 group-hover:opacity-100 transition-transform duration-700 pointer-events-none z-0 group-hover:scale-105">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-4xl sm:text-6xl font-extrabold leading-none text-sky-300/70 group-hover:text-rose-400 transition-colors duration-300 shrink-0 tabular-nums"
+                >
+                  {service.num}
+                </span>
+
+                <div className="flex-1 min-w-0">
+                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${service.badge}`}>
+                    {service.age}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0C1A2E] mb-2.5 tracking-tight text-balance">
+                    {service.title}
+                  </h3>
+                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-medium max-w-2xl">
+                    {service.desc}
+                  </p>
+                </div>
+
+                <div className="shrink-0 hidden sm:block pointer-events-none">
                   <Image
                     src={service.icon3d}
                     alt=""
-                    width={240}
-                    height={240}
-                    sizes="(max-width: 640px) 112px, (max-width: 1280px) 208px, 224px"
-                    className="w-28 h-28 sm:w-52 sm:h-52 xl:w-56 xl:h-56 object-contain drop-shadow-xl"
+                    width={176}
+                    height={176}
+                    sizes="(max-width: 640px) 96px, 176px"
+                    className="w-24 h-24 sm:w-40 sm:h-40 xl:w-44 xl:h-44 object-contain drop-shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
                   />
                 </div>
-
-                <div className="relative z-10 flex items-center gap-3 mb-5">
-                  <span className="font-display text-xs font-extrabold tracking-widest uppercase text-slate-500">
-                    {service.num}
-                  </span>
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold ${service.badge}`}>
-                    {service.age}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-4xl font-extrabold text-[#0C1A2E] mb-4 tracking-tight relative z-10 text-balance pr-24 sm:pr-44">
-                  {service.title}
-                </h3>
-                <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-semibold relative z-10 max-w-xl text-balance">
-                  {service.desc}
-                </p>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>

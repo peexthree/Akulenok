@@ -65,25 +65,31 @@ export default function Benefits() {
             key={index}
             variants={itemVariants}
             whileHover={{ y: -4, transition: { duration: 0.25 } }}
-            className={`backdrop-blur-xl p-8 rounded-3xl border border-white/90 shadow-soft hover:shadow-xl transition-all duration-300 group flex flex-col items-center text-center ${
+            className={`relative overflow-hidden backdrop-blur-xl p-8 rounded-3xl border border-white/90 shadow-soft hover:shadow-xl transition-all duration-300 group flex flex-col ${
               index === 1
                 ? "bg-gradient-to-b from-white/95 to-sky-50/85 ring-1 ring-sky-200/60"
                 : "glass-card"
             }`}
           >
-            <div className="w-36 h-36 sm:w-40 sm:h-40 mb-7 relative flex items-center justify-center bg-[#ECF8FF] rounded-3xl overflow-hidden border-2 border-white shadow-inner group-hover:scale-105 transition-transform duration-500">
+            <span
+              aria-hidden="true"
+              className="absolute -top-3 right-4 font-display text-7xl font-extrabold leading-none text-sky-200/50 group-hover:text-rose-200/60 transition-colors duration-300 tabular-nums select-none"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div className="w-24 h-24 mb-6 relative flex items-center justify-center bg-[#ECF8FF] rounded-3xl overflow-hidden border-2 border-white shadow-inner group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-500">
               <Image
                 src={item.img}
                 alt={item.title}
                 fill
-                sizes="160px"
-                className="object-contain p-4"
+                sizes="96px"
+                className="object-contain p-3"
               />
             </div>
-            <h3 className="text-2xl font-extrabold text-[#0C1A2E] mb-4 leading-tight">
+            <h3 className="text-2xl font-extrabold text-[#0C1A2E] mb-4 leading-tight relative">
               {item.title}
             </h3>
-            <p className="text-slate-600 font-medium leading-relaxed">
+            <p className="text-slate-600 font-medium leading-relaxed relative">
               {item.desc}
             </p>
           </motion.div>

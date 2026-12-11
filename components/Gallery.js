@@ -7,7 +7,6 @@ import {
   ChevronRightIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import Container from "./Container";
 import SectionTitle from "./SectionTitle";
 import TabPill from "./TabPill";
 
@@ -176,11 +175,11 @@ export default function Gallery() {
   const currentPhoto = selectedIdx !== null ? filteredPhotos[selectedIdx] : null;
 
   return (
-    <Container id="gallery" className="py-16 pb-24 max-w-6xl mx-auto relative scroll-mt-24">
+    <section id="gallery" className="py-16 pb-24 relative scroll-mt-24 w-full overflow-hidden">
       <div className="absolute top-32 left-1/4 w-96 h-96 bg-sky-300/25 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-24 right-1/4 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl -z-10 pointer-events-none" />
 
-      <div className="text-center mb-10 relative z-10">
+      <div className="text-center mb-10 relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <SectionTitle pretitle="Фотогалерея" title="Атмосфера заботы" spacing="mb-8">
           Нажмите на любое фото, чтобы рассмотреть детали бассейна, сухого зала и зоны ожидания.
         </SectionTitle>
@@ -206,7 +205,7 @@ export default function Gallery() {
       </div>
 
       {/* Bento-сетка */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 auto-rows-[170px] sm:auto-rows-[210px] grid-flow-dense relative z-10">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 auto-rows-[170px] sm:auto-rows-[210px] grid-flow-dense relative z-10 w-full max-w-[1600px] mx-auto px-3 sm:px-5">
         {filteredPhotos.map((photo, idx) => (
           <motion.button
             key={photo.src}
@@ -354,6 +353,6 @@ export default function Gallery() {
           </div>
         )}
       </dialog>
-    </Container>
+    </section>
   );
 }

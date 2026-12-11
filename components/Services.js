@@ -62,17 +62,16 @@ export default function Services() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="grid gap-6 md:grid-cols-3"
+        className="glass-card divide-y divide-sky-100/90 overflow-hidden"
       >
         {formats.map((item, idx) => (
           <motion.div
             key={item.title}
             variants={itemVariants}
-            whileHover={{ y: -4 }}
-            className="glass-card p-8 flex flex-col h-full justify-start transition-all duration-300 hover:shadow-xl group"
+            className="group flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-6 sm:p-8 transition-colors duration-300 hover:bg-white/70"
           >
             <div
-              className={`w-14 h-14 mb-6 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-sm ${
+              className={`w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-sm ${
                 idx === 2
                   ? "bg-rose-50 text-rose-600 group-hover:bg-rose-500 group-hover:text-white"
                   : "bg-sky-100/80 text-sky-600 group-hover:bg-sky-500 group-hover:text-white"
@@ -80,12 +79,20 @@ export default function Services() {
             >
               <item.icon className="w-7 h-7" aria-hidden="true" />
             </div>
-            <h3 className="text-xl lg:text-2xl font-extrabold text-[#0C1A2E] mb-3 tracking-tight">
-              {item.title}
-            </h3>
-            <p className="text-slate-600 font-medium leading-relaxed">
-              {item.desc}
-            </p>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-xl lg:text-2xl font-extrabold text-[#0C1A2E] mb-1.5 tracking-tight">
+                {item.title}
+              </h3>
+              <p className="text-slate-600 font-medium leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+            <span
+              aria-hidden="true"
+              className="hidden sm:block font-display text-3xl font-extrabold text-sky-200 group-hover:text-rose-300 transition-colors duration-300 tabular-nums shrink-0"
+            >
+              {String(idx + 1).padStart(2, "0")}
+            </span>
           </motion.div>
         ))}
       </motion.div>

@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Container from "./Container";
 import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
-import { PlayIcon, PauseIcon } from "@heroicons/react/24/outline";
 
 const team = [
   {
@@ -64,21 +63,20 @@ const team = [
   },
 ];
 
-const AquaCard = ({ member, isDuplicate }) => {
+const AquaCard = ({ member }) => {
   return (
     <motion.div
-      aria-hidden={isDuplicate}
       whileHover={{ scale: 1.02, y: -4 }}
       transition={{ duration: 0.25 }}
-      className="relative group w-[300px] sm:w-[320px] shrink-0 rounded-3xl p-6 overflow-hidden
+      className="relative group rounded-3xl p-6 overflow-hidden
                  glass-card hover:shadow-xl flex flex-col"
     >
       <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden mb-5 bg-gradient-to-b from-sky-100 to-sky-50 shadow-inner">
         <Image
           src={member.image}
-          alt={isDuplicate ? "" : member.name}
+          alt={member.name}
           fill
-          sizes="320px"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-contain bg-white/25 transition-transform duration-700 group-hover:scale-105"
         />
         {member.role && (
@@ -119,8 +117,6 @@ const AquaCard = ({ member, isDuplicate }) => {
 };
 
 export default function Team() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <Container className="py-24 relative z-10" id="team">
       <SectionTitle
@@ -130,34 +126,10 @@ export default function Team() {
         Каждый специалист нашего центра проходит строгий отбор и регулярную сертификацию. Мы не просто учим плавать - мы заботимся о гармоничном развитии вашего малыша.
       </SectionTitle>
 
-      <div className="flex justify-end mb-4">
-        <button
-          type="button"
-          aria-pressed={paused}
-          onClick={() => setPaused((p) => !p)}
-          className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white border border-sky-100 shadow-sm text-xs font-bold text-slate-600 hover:text-sky-600 hover:border-sky-200 transition-colors"
-        >
-          {paused ? (
-            <PlayIcon className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <PauseIcon className="w-4 h-4" aria-hidden="true" />
-          )}
-          {paused ? "Продолжить карусель" : "Остановить карусель"}
-        </button>
-      </div>
-
-      <div className="overflow-hidden w-full relative marquee-mask group py-2">
-        <div
-          className="flex w-max marquee gap-7 pr-7 group-hover:[animation-play-state:paused]"
-          style={{
-            "--marquee-duration": "70s",
-            animationPlayState: paused ? "paused" : undefined,
-          }}
-        >
-          {[...team, ...team].map((member, idx) => (
-            <AquaCard key={idx} member={member} isDuplicate={idx >= team.length} />
-          ))}
-        </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {team.map((member) => (
+          <AquaCard key={member.name} member={member} />
+        ))}
       </div>
     </Container>
   );

@@ -39,25 +39,24 @@ export default function Faq() {
   };
 
   return (
-    <Container className="py-16 sm:py-20 max-w-4xl mx-auto relative scroll-mt-24" id="faq">
-      <div
-        aria-hidden="true"
-        className="absolute top-6 right-0 w-32 h-32 opacity-15 hidden md:block pointer-events-none select-none z-0"
-      >
-        <Image
-          src="/img/sad.webp"
-          alt=""
-          width={128}
-          height={128}
-          className="object-contain"
-        />
-      </div>
+    <Container className="py-16 sm:py-20 relative scroll-mt-24" id="faq">
+      <div className="grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-14 items-start">
+        <div className="lg:sticky lg:top-32">
+          <SectionTitle align="left" pretitle="Частые вопросы" title="Вопросы, которые волнуют мам" spacing="mb-6">
+            Мы знаем, о чём вы переживаете, и готовы развеять ваши сомнения.
+          </SectionTitle>
+          <div aria-hidden="true" className="hidden lg:block w-40 h-40 pointer-events-none select-none">
+            <Image
+              src="/img/sad.webp"
+              alt=""
+              width={160}
+              height={160}
+              className="object-contain drop-shadow-lg"
+            />
+          </div>
+        </div>
 
-      <SectionTitle pretitle="Частые вопросы" title="Вопросы, которые волнуют мам" spacing="mb-10">
-        Мы знаем, о чём вы переживаете, и готовы развеять ваши сомнения.
-      </SectionTitle>
-
-      <div className="flex flex-col gap-5 relative z-10">
+      <div className="flex flex-col gap-4 relative z-10 min-w-0">
         {faqs.map((faq, idx) => {
           const isOpen = openIdx === idx;
           const panelId = `faq-panel-${idx}`;
@@ -129,6 +128,7 @@ export default function Faq() {
             </motion.div>
           );
         })}
+      </div>
       </div>
     </Container>
   );

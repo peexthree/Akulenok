@@ -75,8 +75,14 @@ export default function JourneyTimeline() {
                 transition={{ duration: 0.6, delay: idx * 0.08, ease: "easeOut" }}
                 className="flex flex-col sm:flex-row gap-6 sm:gap-10 relative z-10 items-start group"
               >
-                <div className="shrink-0 w-16 h-16 sm:w-24 sm:h-24 rounded-3xl bg-white/90 backdrop-blur-md border-2 border-white flex items-center justify-center shadow-soft group-hover:border-rose-300 transition-all duration-300 overflow-hidden relative">
-                  <span className="font-display text-2xl sm:text-4xl font-extrabold text-sky-500 group-hover:text-rose-500 transition-colors">
+                <div
+                  className={`shrink-0 w-16 h-16 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br text-white flex items-center justify-center shadow-soft transition-all duration-300 overflow-hidden relative ${
+                    idx % 2 === 0
+                      ? "from-sky-500 to-cyan-500 shadow-sky-500/30"
+                      : "from-rose-500 to-pink-500 shadow-rose-500/30"
+                  }`}
+                >
+                  <span className="font-display text-2xl sm:text-4xl font-extrabold tabular-nums">
                     {step.num}
                   </span>
                 </div>

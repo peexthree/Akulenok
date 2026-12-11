@@ -5,12 +5,13 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { CheckCircleIcon, StarIcon, SparklesIcon } from "@heroicons/react/24/solid";
 import { COMPANY_DETAILS } from "../config/company";
+import Odometer from "./Odometer";
 
 const pricingData = [
   {
     id: 1,
     title: "Пробное занятие",
-    price: "800 ₽",
+    priceValue: 800,
     description: "Первое знакомство с центром",
     features: [
       "Знакомство с центром и тренером",
@@ -24,13 +25,14 @@ const pricingData = [
   {
     id: 2,
     title: "Абонементы",
-    price: "от 5 600 ₽",
+    priceValue: 5600,
+    pricePrefix: "от ",
     description: "Индивидуальные занятия в бассейне",
     packages: [
-      { count: "4 занятия", total: "5 600 ₽", perSession: "1 400 ₽ / зан." },
-      { count: "8 занятий", total: "10 400 ₽", perSession: "1 300 ₽ / зан." },
-      { count: "12 занятий", total: "15 000 ₽", perSession: "1 250 ₽ / зан." },
-      { count: "24 занятия", total: "27 120 ₽", perSession: "1 130 ₽ / зан.", best: true },
+      { count: "4 занятия", totalValue: 5600, perSessionValue: 1400 },
+      { count: "8 занятий", totalValue: 10400, perSessionValue: 1300 },
+      { count: "12 занятий", totalValue: 15000, perSessionValue: 1250 },
+      { count: "24 занятия", totalValue: 27120, perSessionValue: 1130, best: true },
     ],
     features: [
       "Индивидуальный подбор расписания",
@@ -44,7 +46,7 @@ const pricingData = [
   {
     id: 3,
     title: "Разовое занятие",
-    price: "1 650 ₽",
+    priceValue: 1650,
     description: "Персональная тренировка",
     features: [
       "Работа 1-на-1 с инструктором",
@@ -58,7 +60,7 @@ const pricingData = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 bg-[#F6FBFF] relative overflow-hidden scroll-mt-24">
+    <section id="pricing" className="py-24 relative overflow-hidden scroll-mt-24">
       <div className="absolute top-32 left-1/4 w-96 h-96 bg-sky-300/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-24 right-1/4 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -100,7 +102,7 @@ export default function Pricing() {
                   {item.title}
                 </h3>
                 <div className="font-display text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] mb-3 tracking-tight leading-none">
-                  {item.price}
+                  <Odometer value={item.priceValue} prefix={item.pricePrefix || ""} suffix=" ₽" />
                 </div>
                 <p className="text-sm text-sky-700 font-bold bg-sky-50 border border-sky-100 py-1 px-3.5 rounded-full inline-block">
                   {item.description}
@@ -120,13 +122,15 @@ export default function Pricing() {
                     >
                       <span className="font-extrabold text-[#0C1A2E]">{pkg.count}</span>
                       <div className="text-right">
-                        <span className="font-display font-extrabold text-[#0C1A2E]">{pkg.total}</span>
+                        <span className="font-display font-extrabold text-[#0C1A2E]">
+                          <Odometer value={pkg.totalValue} suffix=" ₽" duration={1.1} />
+                        </span>
                         <span
                           className={`block text-xs font-bold ${
                             pkg.best ? "text-rose-600" : "text-slate-500"
                           }`}
                         >
-                          {pkg.perSession}
+                          <Odometer value={pkg.perSessionValue} suffix=" ₽ / зан." duration={1.1} />
                         </span>
                       </div>
                     </div>

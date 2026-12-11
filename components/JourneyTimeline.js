@@ -39,7 +39,7 @@ export default function JourneyTimeline() {
   });
 
   return (
-    <section ref={containerRef} className="py-24 relative bg-[#F6FBFF] overflow-visible">
+    <section ref={containerRef} className="py-24 relative overflow-visible">
       <div className="absolute top-32 right-1/4 w-80 h-80 bg-sky-300/25 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-32 left-1/4 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl pointer-events-none" />
 

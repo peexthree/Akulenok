@@ -33,10 +33,11 @@ export default function TrustBar() {
       >
         <div className="overflow-hidden flex-1 min-w-0 relative marquee-mask group">
           <div
-            className={`flex w-max marquee gap-8 pr-8 group-hover:[animation-play-state:paused] ${
-              paused ? "[animation-play-state:paused]" : ""
-            }`}
-            style={{ "--marquee-duration": "40s" }}
+            className="flex w-max marquee gap-8 pr-8 group-hover:[animation-play-state:paused]"
+            style={{
+              "--marquee-duration": "40s",
+              animationPlayState: paused ? "paused" : undefined,
+            }}
           >
             {[...trustItems, ...trustItems].map((item, idx) => (
               <div
@@ -57,6 +58,7 @@ export default function TrustBar() {
 
         <button
           type="button"
+          aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? "Запустить бегущую строку" : "Остановить бегущую строку"}
           className="shrink-0 w-11 h-11 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-600 hover:text-sky-600 flex items-center justify-center transition-colors"

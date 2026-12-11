@@ -98,19 +98,18 @@ export default function Home() {
         />
       </Head>
 
-      <div className="flex flex-col min-h-screen relative overflow-x-clip bg-[#F6FBFF]">
+      <div className="flex flex-col min-h-screen relative overflow-x-clip bg-[#F6FBFF] isolate">
+        <div aria-hidden="true" className="caustics-layer absolute inset-0 -z-10 opacity-[0.16] pointer-events-none" />
         <Navbar />
 
         <Hero />
-        <WaveDivider waveColor="text-[#F6FBFF]" />
         <TrustBar />
         <About />
 
-        <WaveDivider waveColor="text-[#ECF8FF]" />
+        <WaveDivider waveColor="text-[#ECF8FF]" className="opacity-75" />
         <Methodology />
+        <WaveDivider waveColor="text-[#ECF8FF]" className="opacity-75" flip />
         <JourneyTimeline />
-
-        <WaveDivider waveColor="text-white" />
         <Video />
         <Benefits />
 
@@ -119,22 +118,19 @@ export default function Home() {
         <Fitness />
 
         <Checklist />
-
-        <WaveDivider waveColor="text-[#ECF8FF]" />
         <Team />
         <Schedule />
 
         <Pricing />
-
-        <WaveDivider waveColor="text-[#F6FBFF]" />
         <Testimonials />
 
         <Gallery />
 
         <Safety />
         <Faq />
+        <WaveDivider waveColor="text-[#ECF8FF]" className="opacity-75" />
         <LoyalClients />
-
+        <WaveDivider waveColor="text-[#ECF8FF]" className="opacity-75" flip />
         <Location />
 
         <Cta />

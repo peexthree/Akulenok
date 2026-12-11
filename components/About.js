@@ -3,11 +3,19 @@ import Container from "./Container";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
+import Odometer from "./Odometer";
+import { COMPANY_DETAILS } from "../config/company";
 
 const stats = [
-  { k: "3 мес+", v: "возраст начала", accent: "text-sky-600" },
-  { k: "4.8★", v: "рейтинг Яндекс.Карт", accent: "text-rose-500" },
-  { k: "от 30 мин", v: "длительность занятия", accent: "text-sky-600" },
+  { value: 3, suffix: " мес+", v: "возраст начала", accent: "text-sky-600" },
+  {
+    value: parseFloat(COMPANY_DETAILS.rating),
+    decimals: 1,
+    suffix: "★",
+    v: "рейтинг Яндекс.Карт",
+    accent: "text-rose-500",
+  },
+  { value: 30, prefix: "от ", suffix: " мин", v: "длительность занятия", accent: "text-sky-600" },
 ];
 
 const reasons = [
@@ -64,12 +72,17 @@ const About = () => {
           <motion.div variants={containerVariants} className="mt-8 grid grid-cols-3 gap-3 sm:gap-4 z-10 relative">
             {stats.map((s) => (
               <motion.div
-                key={s.k}
+                key={s.v}
                 variants={itemVariants}
                 className="glass-card p-3 sm:p-5 text-center hover:-translate-y-1 transition-all duration-300"
               >
                 <div className={`font-display text-xl sm:text-3xl font-extrabold mb-1 tracking-tight ${s.accent}`}>
-                  {s.k}
+                  <Odometer
+                    value={s.value}
+                    decimals={s.decimals || 0}
+                    prefix={s.prefix || ""}
+                    suffix={s.suffix || ""}
+                  />
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-slate-600">{s.v}</div>
               </motion.div>

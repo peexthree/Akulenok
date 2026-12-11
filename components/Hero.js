@@ -3,12 +3,23 @@ import Link from "next/link";
 import Container from "./Container";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { COMPANY_DETAILS } from "../config/company";
+import Odometer from "./Odometer";
 
 const heroHighlights = [
-  { value: "32-33 °C", label: "тёплая вода" },
-  { value: "3 ступени", label: "очистка воды 24/7" },
-  { value: `${COMPANY_DETAILS.rating} ★`, label: "рейтинг Яндекс" },
-  { value: "с 3 мес", label: "плавание и фитнес" },
+  {
+    node: (
+      <>
+        <Odometer value={32} duration={1.1} />-<Odometer value={33} duration={1.1} /> °C
+      </>
+    ),
+    label: "тёплая вода",
+  },
+  { node: <Odometer value={3} suffix=" ступени" duration={1.1} />, label: "очистка воды 24/7" },
+  {
+    node: <Odometer value={parseFloat(COMPANY_DETAILS.rating)} decimals={1} suffix=" ★" duration={1.1} />,
+    label: "рейтинг Яндекс",
+  },
+  { node: <Odometer value={3} prefix="с " suffix=" мес" duration={1.1} />, label: "плавание и фитнес" },
 ];
 
 export default function Hero() {
@@ -131,7 +142,7 @@ export default function Hero() {
               className="rounded-3xl bg-ocean/35 backdrop-blur-xl border border-white/25 px-4 py-3.5 text-center shadow-lg"
             >
               <div className="font-display text-base sm:text-lg font-extrabold text-white leading-tight">
-                {item.value}
+                {item.node}
               </div>
               <div className="text-xs font-semibold text-white/90 mt-0.5">
                 {item.label}

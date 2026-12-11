@@ -28,30 +28,37 @@ function Cta() {
       <div
         className={clsx(
           "relative flex flex-col lg:flex-row items-center justify-between w-full max-w-5xl gap-8 mx-auto text-white",
-          "bg-gradient-to-br from-sky-500 via-sky-600 to-cyan-500 p-8 sm:p-10 lg:p-14 rounded-3xl sm:rounded-[2.5rem] shadow-2xl",
+          "bg-[#06263B] p-8 sm:p-10 lg:p-14 rounded-3xl sm:rounded-[2.5rem] shadow-2xl",
           "overflow-hidden border border-white/30"
         )}
       >
-        <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
-          <div className="absolute top-4 left-10 w-32 h-32 bg-white rounded-full blur-2xl" />
-          <div className="absolute bottom-4 right-16 w-48 h-48 bg-rose-400 rounded-full blur-3xl" />
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none select-none">
+          <Image
+            src="/img/deep-water.webp"
+            alt=""
+            fill
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover"
+          />
         </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06263B]/75 via-[#06263B]/40 to-[#06263B]/10 pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-rose-500/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex-grow text-center lg:text-left">
+        <div className="relative z-10 flex-grow min-w-0 text-center lg:text-left">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white drop-shadow-md"
+            className="text-4xl sm:text-5xl lg:text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight text-white drop-shadow-md text-balance"
           >
-            Готовы записаться <br /> на пробное занятие?
+            Готовы записаться на пробное занятие?
           </motion.h2>
           <p className="mt-4 text-lg sm:text-xl font-medium leading-relaxed tracking-wide text-sky-50 opacity-95">
             Позвоните нам или напишите в удобный мессенджер - подберём лучшее время для вашего малыша.
           </p>
         </div>
 
-        <div className="relative z-10 flex-shrink-0 w-full lg:w-auto flex flex-col gap-4">
+        <div className="relative z-10 shrink-0 w-full lg:w-[320px] flex flex-col gap-4">
           <a
             href={`tel:${COMPANY_DETAILS.phoneRaw}`}
             className="btn-primary-lg w-full border border-white/25"

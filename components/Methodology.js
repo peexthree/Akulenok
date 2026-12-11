@@ -54,7 +54,7 @@ const services = [
 
 export default function Methodology() {
   return (
-    <section id="methodology" className="py-24 lg:py-32 relative bg-[#ECF8FF] overflow-visible z-10 scroll-mt-24">
+    <section id="methodology" className="py-24 lg:py-32 relative bg-[#ECF8FF]/75 overflow-visible z-10 scroll-mt-24">
       <div className="absolute top-24 left-1/4 w-96 h-96 bg-sky-300/25 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-24 right-1/4 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl pointer-events-none" />
 

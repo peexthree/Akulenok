@@ -9,88 +9,89 @@ import {
 } from "@heroicons/react/24/outline";
 import Container from "./Container";
 import SectionTitle from "./SectionTitle";
+import TabPill from "./TabPill";
 
 const photos = [
   {
-    src: "/img/gallery/pool1.jpg",
+    src: "/img/gallery/pool1.webp",
     alt: "Большая чаша бассейна: групповые и семейные занятия",
     category: "Бассейн и вода",
     span: "col-span-2 row-span-2",
   },
   {
-    src: "/img/gallery/pool4.jpg",
+    src: "/img/gallery/pool4.webp",
     alt: "Женский фитнес и стретчинг в светлом зале",
     category: "Фитнес и зал",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool6.jpg",
+    src: "/img/gallery/pool6.webp",
     alt: "Первые брызги, игры и улыбки с тренером",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool2.jpg",
+    src: "/img/gallery/pool2.webp",
     alt: "Занятия в сухом зале на мягких ковриках",
     category: "Фитнес и зал",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool91.jpg",
+    src: "/img/gallery/pool91.webp",
     alt: "Уютная зона ожидания с трансляцией занятия на экран",
     category: "Уют и команда",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool111.jpg",
+    src: "/img/gallery/pool111.webp",
     alt: "Мини-группы для детей: весело и с пользой",
     category: "Бассейн и вода",
     span: "col-span-2 row-span-1",
   },
   {
-    src: "/img/gallery/pool3.jpg",
+    src: "/img/gallery/pool3.webp",
     alt: "Бережная адаптация и тёплый контакт с ребёнком",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool5.jpg",
+    src: "/img/gallery/pool5.webp",
     alt: "Учимся уверенно держаться на воде",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool81.jpg",
+    src: "/img/gallery/pool81.webp",
     alt: "Заботливая команда и администраторы центра",
     category: "Уют и команда",
     span: "col-span-2 row-span-1",
   },
   {
-    src: "/img/gallery/pool7.jpg",
+    src: "/img/gallery/pool7.webp",
     alt: "Свобода движения: занятия с мамой в воде",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool13.jpg",
+    src: "/img/gallery/pool13.webp",
     alt: "Плавание и акварелакс для будущих мам",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool12.jpg",
+    src: "/img/gallery/pool12.webp",
     alt: "Подводное плавание в очках",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool14.jpg",
+    src: "/img/gallery/pool14.webp",
     alt: "Грудничковое плавание с первых месяцев",
     category: "Бассейн и вода",
     span: "col-span-1 row-span-1",
   },
   {
-    src: "/img/gallery/pool101.jpg",
+    src: "/img/gallery/pool101.webp",
     alt: "Упражнения у бортика для спины и координации",
     category: "Бассейн и вода",
     span: "col-span-2 md:col-span-2 row-span-1",
@@ -185,37 +186,23 @@ export default function Gallery() {
         </SectionTitle>
 
         {/* Фильтр по категориям */}
-        <div
-          role="group"
-          aria-label="Категории фотографий"
-          className="flex flex-wrap justify-center gap-2.5"
-        >
-          {categories.map((cat) => {
-            const count =
+        <TabPill
+          layoutId="gallery-tabs"
+          ariaLabel="Категории фотографий"
+          value={activeCategory}
+          onChange={(cat) => {
+            setActiveCategory(cat);
+            setSelectedIdx(null);
+          }}
+          tabs={categories.map((cat) => ({
+            id: cat,
+            label: cat,
+            meta:
               cat === "Все фото"
                 ? photos.length
-                : photos.filter((p) => p.category === cat).length;
-            const active = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  setActiveCategory(cat);
-                  setSelectedIdx(null);
-                }}
-                className={`inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
-                  active
-                    ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20"
-                    : "bg-white/80 backdrop-blur-md text-slate-600 border border-white/90 hover:border-sky-300 hover:text-sky-700"
-                }`}
-              >
-                {cat} <span className={active ? "text-sky-100" : "text-slate-500"}>({count})</span>
-              </button>
-            );
-          })}
-        </div>
+                : photos.filter((p) => p.category === cat).length,
+          }))}
+        />
       </div>
 
       {/* Bento-сетка */}

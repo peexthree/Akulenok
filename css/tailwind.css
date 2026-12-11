@@ -29,7 +29,8 @@
 @layer base {
   html {
     font-size: 16px;
-    scroll-behavior: smooth;
+    /* Плавность включается классом .smooth-scroll после загрузки (см. _app.js),
+       иначе восстановление позиции браузером при перезагрузке анимируется вниз */
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -56,8 +57,13 @@
   }
 }
 
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .smooth-scroll {
     scroll-behavior: auto;
   }
 }
@@ -181,3 +187,30 @@
 }
 
 .text-balance { text-wrap: balance; }
+
+/* Мобильный ритм: секции на телефоне плотнее, чем десктопные py-24 */
+@media (max-width: 639.5px) {
+  .py-24 {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Технологичный водный фон: каустика-плитка с медленным дрейфом */
+.caustics-layer {
+  background-image: url("/img/caustics-bg.webp");
+  background-repeat: repeat;
+  background-size: 640px;
+  animation: caustics-drift 90s linear infinite alternate;
+}
+
+@keyframes caustics-drift {
+  from { background-position: 0 0; }
+  to { background-position: 640px 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caustics-layer {
+    animation: none;
+  }
+}

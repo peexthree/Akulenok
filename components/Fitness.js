@@ -16,6 +16,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { FaTelegramPlane, FaWhatsapp, FaCommentDots } from "react-icons/fa";
 import { COMPANY_DETAILS } from "../config/company";
+import TabPill from "./TabPill";
 
 const advantages = [
   { label: "Удобно для мам", icon: HeartIcon, rose: true },
@@ -81,7 +82,7 @@ export default function Fitness() {
   return (
     <section
       id="fitness"
-      className="py-24 relative overflow-hidden bg-gradient-to-b from-[#ECF8FF]/70 via-[#F6FBFF] to-[#F6FBFF] scroll-mt-24"
+      className="py-24 relative overflow-hidden scroll-mt-24"
     >
       {/* Aurora Glow сквозь воду */}
       <div className="absolute top-24 left-1/4 w-96 h-96 bg-sky-300/30 rounded-full blur-3xl pointer-events-none" />
@@ -134,31 +135,17 @@ export default function Fitness() {
             <span>Совмещайте удобно: ПН / СР / ПТ в 18:30 и 19:30 в соседних залах</span>
           </div>
 
-          <div
-            role="group"
-            aria-label="Фильтр направлений фитнеса"
-            className="flex flex-wrap justify-center gap-2.5"
-          >
-            {[
+          <TabPill
+            layoutId="fitness-tabs"
+            ariaLabel="Фильтр направлений фитнеса"
+            value={filter}
+            onChange={setFilter}
+            tabs={[
               { id: "all", label: "Оба зала рядом" },
               { id: "women", label: "Женский фитнес" },
               { id: "kids", label: "Детская группа 3-7 лет" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                aria-pressed={filter === tab.id}
-                onClick={() => setFilter(tab.id)}
-                className={`inline-flex items-center min-h-[44px] px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
-                  filter === tab.id
-                    ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20"
-                    : "bg-white/80 backdrop-blur-md text-slate-600 border border-white/90 hover:border-sky-300 hover:text-sky-700"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+            ]}
+          />
         </div>
 
         <div

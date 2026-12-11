@@ -51,6 +51,28 @@ function MyApp({ Component, pageProps }) {
   const [isConsentGiven, setIsConsentGiven] = useState(false);
   const router = useRouter();
 
+  // Старт всегда сверху: ручное восстановление скролла + плавность только после загрузки.
+  // Иначе браузер при перезагрузке анимирует возврат на старую позицию вниз по странице.
+  useEffect(() => {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    if (!window.location.hash && window.scrollY > 0) {
+      window.scrollTo(0, 0);
+    }
+    const enableSmooth = () => document.documentElement.classList.add("smooth-scroll");
+    if (document.readyState === "complete") {
+      enableSmooth();
+      return undefined;
+    }
+    window.addEventListener("load", enableSmooth, { once: true });
+    const fallback = setTimeout(enableSmooth, 2500);
+    return () => {
+      window.removeEventListener("load", enableSmooth);
+      clearTimeout(fallback);
+    };
+  }, []);
+
   useEffect(() => {
     // Заставка - только первый показ за сессию; при reduced-motion пропускаем совсем
     let seen = false;

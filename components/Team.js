@@ -133,6 +133,7 @@ export default function Team() {
       <div className="flex justify-end mb-4">
         <button
           type="button"
+          aria-pressed={paused}
           onClick={() => setPaused((p) => !p)}
           className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white border border-sky-100 shadow-sm text-xs font-bold text-slate-600 hover:text-sky-600 hover:border-sky-200 transition-colors"
         >
@@ -147,10 +148,11 @@ export default function Team() {
 
       <div className="overflow-hidden w-full relative marquee-mask group py-2">
         <div
-          className={`flex w-max marquee gap-7 pr-7 group-hover:[animation-play-state:paused] ${
-            paused ? "[animation-play-state:paused]" : ""
-          }`}
-          style={{ "--marquee-duration": "70s" }}
+          className="flex w-max marquee gap-7 pr-7 group-hover:[animation-play-state:paused]"
+          style={{
+            "--marquee-duration": "70s",
+            animationPlayState: paused ? "paused" : undefined,
+          }}
         >
           {[...team, ...team].map((member, idx) => (
             <AquaCard key={idx} member={member} isDuplicate={idx >= team.length} />

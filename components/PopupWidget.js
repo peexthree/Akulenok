@@ -10,6 +10,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 import clsx from "clsx";
 import { COMPANY_DETAILS } from "../config/company";
+import CopyPhoneButton from "./CopyPhoneButton";
 
 function useClickOutside(ref, onClose) {
   useEffect(() => {
@@ -197,6 +198,11 @@ export default function PopupWidget() {
                 </a>
               ))}
             </div>
+
+            <CopyPhoneButton
+              displayText={COMPANY_DETAILS.phone}
+              copyValue={COMPANY_DETAILS.phone}
+            />
           </motion.div>
         )}
       </AnimatePresence>

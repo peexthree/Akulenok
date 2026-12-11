@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Container from "./Container";
-import SectionTitle from "./SectionTitle";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
+import { CheckIcon } from "@heroicons/react/24/outline";
+import TabPill from "./TabPill";
+import clsx from "clsx";
 
 const gymItems = [
   "удобная спортивная одежда и кроссовки / сланцы",
@@ -58,87 +60,237 @@ const forbiddenRules = [
   "Бегать на территории центра",
 ];
 
-export default function Checklist() {
-  const [activeTab, setActiveTab] = useState("pool"); // 'gym' | 'pool'
-  const [poolAge, setPoolAge] = useState("under3"); // 'under3' | '3to7'
+const sideTabs = [
+  { id: "pool", label: "Бассейн", hint: "Что нужно в воду", tone: "sky" },
+  { id: "gym", label: "Зал", hint: "Для сухих тренировок", tone: "rose" },
+  { id: "rules", label: "Справки и правила", hint: "Документы и правила", tone: "blend" },
+];
 
-  const renderList = (items) => (
+const toneClasses = {
+  sky: "bg-gradient-to-r from-sky-500 to-cyan-500 shadow-md shadow-sky-500/20",
+  rose: "bg-gradient-to-r from-rose-500 to-pink-500 shadow-md shadow-rose-500/25",
+  blend: "bg-gradient-to-r from-sky-500 to-rose-500 shadow-md shadow-sky-500/20",
+};
+
+const panelTitles = {
+  pool: "В бассейн",
+  gym: "В зал",
+  rules: "Справки и правила",
+};
+
+export default function Checklist() {
+  const [activeTab, setActiveTab] = useState("pool"); // 'gym' | 'pool' | 'rules'
+  const [poolAge, setPoolAge] = useState("under3"); // 'under3' | '3to7'
+  const [checked, setChecked] = useState(() => new Set());
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    setChecked(new Set());
+  }, [activeTab, poolAge]);
+
+  const activeList =
+    activeTab === "pool"
+      ? poolAge === "under3"
+        ? poolUnder3Items
+        : pool3to7Items
+      : activeTab === "gym"
+        ? gymItems
+        : null;
+  const activeListKey = activeTab === "pool" ? `pool-${poolAge}` : activeTab;
+  const checkedCount = activeList
+    ? activeList.filter((_, idx) => checked.has(`${activeListKey}:${idx}`)).length
+    : 0;
+  const progress = activeList ? Math.round((checkedCount / activeList.length) * 100) : 0;
+
+  const toggleItem = (key) => {
+    setChecked((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const renderList = (items, listKey) => (
     <motion.ul
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25 }}
-      className="space-y-3 mt-4 text-left w-full max-w-md mx-auto"
+      className="space-y-3 mt-4 text-left w-full"
+      aria-label="Список вещей, отмечайте собранное"
     >
-      {items.map((item, idx) => (
-        <li
-          key={item}
-          className="flex items-center gap-3.5 text-slate-600 font-medium bg-[#F6FBFF] px-4 py-3 rounded-2xl border border-sky-100"
-        >
-          <span className="w-6 h-6 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center text-xs font-black shrink-0">
-            {idx + 1}
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
+      {items.map((item, idx) => {
+        const key = `${listKey}:${idx}`;
+        const done = checked.has(key);
+        return (
+          <li key={item}>
+            <button
+              type="button"
+              aria-pressed={done}
+              onClick={() => toggleItem(key)}
+              className={clsx(
+                "flex w-full items-start gap-3.5 px-4 py-3.5 rounded-2xl border text-left transition-all duration-200 active:scale-[0.99] min-h-[44px]",
+                done
+                  ? "bg-emerald-50/80 border-emerald-200"
+                  : "bg-white/85 border-sky-100 hover:border-sky-300 hover:bg-white"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={clsx(
+                  "w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200",
+                  done
+                    ? "bg-emerald-500 text-white border-2 border-emerald-500"
+                    : "bg-white border-2 border-sky-200 text-transparent"
+                )}
+              >
+                <CheckIcon className="w-4 h-4" strokeWidth={3} />
+              </span>
+              <span
+                className={clsx(
+                  "font-medium leading-snug transition-opacity duration-200",
+                  done ? "text-slate-400 line-through" : "text-slate-600"
+                )}
+              >
+                {item}
+              </span>
+            </button>
+          </li>
+        );
+      })}
     </motion.ul>
   );
 
   return (
-    <Container className="py-24 relative overflow-hidden bg-white/80 backdrop-blur-xl rounded-3xl shadow-soft border border-white/90">
+    <Container className="py-24 relative">
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/4 w-96 h-96 bg-sky-300/20 rounded-full blur-3xl z-0 pointer-events-none"
+        className="absolute top-1/3 left-1/4 w-96 h-96 bg-sky-300/20 rounded-full blur-3xl pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute bottom-10 right-1/4 w-80 h-80 bg-rose-300/15 rounded-full blur-3xl z-0 pointer-events-none"
+        className="absolute bottom-10 right-1/4 w-80 h-80 bg-rose-300/15 rounded-full blur-3xl pointer-events-none"
       />
 
-      <div className="flex flex-col items-center pt-4 relative z-10">
-        <SectionTitle pretitle="Памятка" title="Что взять на занятие?" spacing="mb-10">
-          Всё необходимое для плавания можно приобрести в нашем аквацентре. С собой понадобится:
-        </SectionTitle>
+      <div className="relative z-10 grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-14 items-stretch">
+        {/* Левая колонка: заголовок и навигация разделов */}
+        <div className="flex flex-col">
+          <span className="badge-pretitle-rose mb-4">Памятка</span>
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#0C1A2E] leading-[1.1] tracking-tight mb-5">
+            Что взять на занятие?
+          </h2>
+          <p className="text-lg text-slate-600 leading-relaxed font-medium">
+            Всё необходимое для плавания можно приобрести в нашем аквацентре. Выберите раздел
+            справа и отмечайте, что уже собрано.
+          </p>
 
-        <div className="w-full max-w-2xl mx-auto flex flex-col items-center bg-white/85 backdrop-blur-xl p-6 sm:p-10 rounded-3xl shadow-soft border border-white/90 z-10">
-          <div className="flex flex-wrap justify-center gap-3 mb-6" role="group" aria-label="Выбор раздела памятки">
-            <button
-              type="button"
-              aria-pressed={activeTab === "pool"}
-              onClick={() => setActiveTab("pool")}
-              className={`px-6 sm:px-7 py-3 rounded-2xl font-bold text-base sm:text-lg transition-all duration-300 ${
-                activeTab === "pool"
-                  ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-lg shadow-sky-500/20 scale-[1.02]"
-                  : "bg-[#F6FBFF] text-slate-600 border border-sky-100 hover:bg-sky-50"
-              }`}
-            >
-              Бассейн
-            </button>
-            <button
-              type="button"
-              aria-pressed={activeTab === "gym"}
-              onClick={() => setActiveTab("gym")}
-              className={`px-6 sm:px-7 py-3 rounded-2xl font-bold text-base sm:text-lg transition-all duration-300 ${
-                activeTab === "gym"
-                  ? "bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/25 scale-[1.02]"
-                  : "bg-[#F6FBFF] text-slate-600 border border-sky-100 hover:bg-rose-50 hover:text-rose-700"
-              }`}
-            >
-              Зал
-            </button>
-            <button
-              type="button"
-              aria-pressed={activeTab === "rules"}
-              onClick={() => setActiveTab("rules")}
-              className={`px-6 sm:px-7 py-3 rounded-2xl font-bold text-base sm:text-lg transition-all duration-300 ${
-                activeTab === "rules"
-                  ? "bg-gradient-to-r from-sky-500 to-rose-500 text-white shadow-lg scale-[1.02]"
-                  : "bg-[#F6FBFF] text-slate-600 border border-sky-100 hover:bg-sky-50"
-              }`}
-            >
-              Справки и правила
-            </button>
+          {/* Мобильная навигация */}
+          <div className="lg:hidden mt-7 flex justify-center">
+            <TabPill
+              layoutId="checklist-tabs"
+              ariaLabel="Выбор раздела памятки"
+              size="lg"
+              value={activeTab}
+              onChange={setActiveTab}
+              tabs={sideTabs}
+            />
           </div>
+
+          {/* Десктопная навигация */}
+          <LayoutGroup id="checklist-side">
+            <div className="hidden lg:flex flex-col gap-2 mt-8" role="group" aria-label="Выбор раздела памятки">
+              {sideTabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={clsx(
+                      "relative w-full flex items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left min-h-[44px] transition-colors duration-200 active:scale-[0.99]",
+                      active ? "text-white" : "bg-white/70 backdrop-blur-md text-slate-700 border border-white/90 hover:border-sky-300"
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="checklist-side-pill"
+                        aria-hidden="true"
+                        className={clsx("absolute inset-0 rounded-2xl", toneClasses[tab.tone])}
+                        transition={
+                          reduceMotion
+                            ? { duration: 0.01 }
+                            : { type: "spring", stiffness: 380, damping: 30 }
+                        }
+                      />
+                    )}
+                    <span className="relative z-10">
+                      <span className="block font-extrabold text-base leading-tight">{tab.label}</span>
+                      <span className={clsx("block text-xs font-semibold mt-0.5", active ? "text-white/85" : "text-slate-500")}>
+                        {tab.hint}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className={clsx("relative z-10 text-lg leading-none", active ? "text-white" : "text-sky-500")}>
+                      →
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+
+          <div className="glass-card p-5 mt-6 lg:mt-auto text-sm font-medium text-slate-600 leading-relaxed">
+            <span className="font-extrabold text-sky-800">Совет: </span>
+            отмечайте пункты прямо в памятке - к занятию ничего не забудется.
+          </div>
+        </div>
+
+        {/* Правая колонка: стеклянная панель со списком */}
+        <div className="glass-card p-6 sm:p-8 flex flex-col h-full">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 className="font-display text-2xl font-extrabold text-[#0C1A2E] tracking-tight">
+              {panelTitles[activeTab]}
+            </h3>
+            {activeList && (
+              <span
+                aria-live="polite"
+                className={clsx(
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold",
+                  progress === 100
+                    ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                    : "bg-sky-50 text-sky-700 border border-sky-200/70"
+                )}
+              >
+                {progress === 100 ? (
+                  <>
+                    <CheckIcon className="w-4 h-4" strokeWidth={3} aria-hidden="true" />
+                    Всё собрано - можно на занятие
+                  </>
+                ) : (
+                  <>Собрано {checkedCount} из {activeList.length}</>
+                )}
+              </span>
+            )}
+          </div>
+
+          {activeList && (
+            <div
+              className="h-2.5 rounded-full bg-sky-100 overflow-hidden mb-5"
+              role="progressbar"
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Прогресс собранной сумки"
+            >
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400"
+                initial={false}
+                animate={{ width: `${progress}%` }}
+                transition={reduceMotion ? { duration: 0.01 } : { duration: 0.45, ease: "easeOut" }}
+              />
+            </div>
+          )}
 
           <AnimatePresence mode="wait">
             {activeTab === "gym" && (
@@ -147,9 +299,9 @@ export default function Checklist() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="w-full flex flex-col items-center"
+                className="w-full"
               >
-                {renderList(gymItems)}
+                {renderList(gymItems, "gym")}
               </motion.div>
             )}
 
@@ -159,44 +311,30 @@ export default function Checklist() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="w-full flex flex-col items-center"
+                className="w-full"
               >
-                <div className="flex flex-wrap justify-center gap-3 mb-4" role="group" aria-label="Возраст ребёнка">
-                  <button
-                    type="button"
-                    aria-pressed={poolAge === "under3"}
-                    onClick={() => setPoolAge("under3")}
-                    className={`inline-flex items-center min-h-[44px] px-5 py-2 rounded-xl font-bold text-sm transition-all duration-200 ${
-                      poolAge === "under3"
-                        ? "bg-sky-100 text-sky-700 border-2 border-sky-300"
-                        : "bg-white border-2 border-slate-200 text-slate-600 hover:border-sky-200"
-                    }`}
-                  >
-                    до 3 лет
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={poolAge === "3to7"}
-                    onClick={() => setPoolAge("3to7")}
-                    className={`inline-flex items-center min-h-[44px] px-5 py-2 rounded-xl font-bold text-sm transition-all duration-200 ${
-                      poolAge === "3to7"
-                        ? "bg-sky-100 text-sky-700 border-2 border-sky-300"
-                        : "bg-white border-2 border-slate-200 text-slate-600 hover:border-sky-200"
-                    }`}
-                  >
-                    от 3 до 7 лет
-                  </button>
+                <div className="flex justify-center mb-1">
+                  <TabPill
+                    layoutId="checklist-age"
+                    ariaLabel="Возраст ребёнка"
+                    value={poolAge}
+                    onChange={setPoolAge}
+                    tabs={[
+                      { id: "under3", label: "до 3 лет" },
+                      { id: "3to7", label: "от 3 до 7 лет" },
+                    ]}
+                  />
                 </div>
 
                 <AnimatePresence mode="wait">
                   {poolAge === "under3" && (
                     <motion.div key="u3" className="w-full">
-                      {renderList(poolUnder3Items)}
+                      {renderList(poolUnder3Items, "pool-under3")}
                     </motion.div>
                   )}
                   {poolAge === "3to7" && (
                     <motion.div key="37" className="w-full">
-                      {renderList(pool3to7Items)}
+                      {renderList(pool3to7Items, "pool-3to7")}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -220,7 +358,7 @@ export default function Checklist() {
                     {certificateRules.map((item) => (
                       <div
                         key={item.badge}
-                        className="rounded-2xl bg-[#F6FBFF] border border-sky-100 p-3.5"
+                        className="rounded-2xl bg-white/85 border border-sky-100 p-3.5"
                       >
                         <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full mb-1.5">
                           {item.badge}
@@ -241,7 +379,7 @@ export default function Checklist() {
                     {centerRules.map((rule, idx) => (
                       <li
                         key={rule}
-                        className="flex items-start gap-3 text-slate-600 text-sm font-medium bg-[#F6FBFF] px-4 py-2.5 rounded-2xl border border-sky-100"
+                        className="flex items-start gap-3 text-slate-600 text-sm font-medium bg-white/85 px-4 py-2.5 rounded-2xl border border-sky-100"
                       >
                         <span className="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
                           {idx + 1}
@@ -270,6 +408,12 @@ export default function Checklist() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          <div className="mt-auto pt-6">
+            <div className="rounded-2xl border border-dashed border-sky-200 bg-sky-50/60 px-4 py-3.5 text-sm font-semibold text-sky-800 text-center leading-relaxed">
+              Всё необходимое для плавания можно приобрести в нашем аквацентре.
+            </div>
+          </div>
         </div>
       </div>
     </Container>

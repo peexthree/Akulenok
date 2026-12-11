@@ -10,7 +10,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#ECF8FF] to-sky-100/70 pt-16 pb-8 mt-12 rounded-t-[3rem] sm:rounded-t-[5rem] overflow-hidden border-t border-white">
+    <footer className="relative bg-gradient-to-b from-[#ECF8FF]/85 to-sky-100/50 pt-16 pb-8 mt-12 rounded-t-[3rem] sm:rounded-t-[5rem] overflow-hidden border-t border-white">
       <div className="absolute top-0 left-1/3 w-96 h-96 bg-white/70 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-rose-200/20 rounded-full blur-3xl pointer-events-none" />
 
